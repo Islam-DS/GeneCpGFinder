@@ -1,0 +1,11 @@
+## Requirements
+
+- R (version 4.0.0 or newer recommended)
+- devtools package (for GitHub install)
+
+This package uses only base R functions, so no other dependencies are required.
+Install from GitHub with:
+
+install.packages("devtools")
+devtools::install_github("Islam-DS/GeneCpGFinder")
+library(GeneCpGFinder)
