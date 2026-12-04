@@ -1,0 +1,3 @@
+"tool","regions","designed","genome_specific","median_cpg_in_primers","min_cpg_per_primer_ge2","three_prime_cpg_both","three_prime_cpg_within3_both","snp_at_3prime","median_tm_diff","dimer_below_minus6"
+"GeneCpGFinder",25,21,19,4,10,21,21,3,0.3,0
+"MethPrimer",25,17,15,3,3,0,4,2,1.6,0

@@ -1,0 +1,2 @@
+"cohort","geo_file","n_case","n_control","n_extra","n_markers","median_auc_markers","markers_auc_0.8","markers_auc_0.9","median_auc_random_promoter_probes","wilcox_p_markers_vs_random","median_auc_extra_vs_control"
+"PRAD","GSE76938.txt.gz",73,63,0,50,0.928,50,45,0.556,3.02e-30,NA

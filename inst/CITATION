@@ -1,0 +1,13 @@
+bibentry(
+  bibtype = "Manual",
+  title = "GeneCpGFinder: from candidate gene to validated DNA methylation assay",
+  author = person("Md. Mahbubul", "Islam"),
+  year = "2026",
+  note = paste("R package version", utils::packageVersion("GeneCpGFinder")),
+  url = "https://github.com/Islam-DS/GeneCpGFinder",
+  textVersion = paste0(
+    "Islam MM (2026). GeneCpGFinder: from candidate gene to validated DNA ",
+    "methylation assay. R package version ",
+    utils::packageVersion("GeneCpGFinder"),
+    ". https://github.com/Islam-DS/GeneCpGFinder")
+)

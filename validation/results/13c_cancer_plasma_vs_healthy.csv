@@ -1,0 +1,7 @@
+"cohort","n_patients","n_healthy","blood_filter","n_markers","median_delta_beta","median_auc"
+"COAD",4,12,TRUE,20,0.444,0.938
+"COAD",4,12,FALSE,30,0.443,0.948
+"LUAD",3,12,TRUE,3,-0.001,0.389
+"LUAD",3,12,FALSE,45,0.014,0.528
+"BRCA",3,12,TRUE,3,0.468,1
+"BRCA",3,12,FALSE,44,0.413,1

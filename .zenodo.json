@@ -1,0 +1,9 @@
+{
+  "title": "GeneCpGFinder: from candidate gene to validated DNA methylation assay",
+  "upload_type": "software",
+  "creators": [{"name": "Islam, Md. Mahbubul"}],
+  "license": "MIT",
+  "keywords": ["DNA methylation", "cancer biomarkers", "methylation-specific PCR",
+               "liquid biopsy", "TCGA", "R", "Bioconductor"],
+  "description": "R package and web app that takes a researcher from a candidate gene or a cancer type to a validated DNA methylation assay: TCGA methylation evidence in 33 cancer types, genome-wide biomarker discovery with blood-background and cancer-type specificity filters, marker panels, analysis of the user's own array data, and MSP/qMSP/BSP primer design with SNP and genome-wide specificity checks."
+}

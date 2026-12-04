@@ -1,0 +1,22 @@
+"gene","cancer","region","assay","note","n_probes","n_hyper","call","best_probe","best_delta_beta","best_auc","best_normal_p90","best_frac_tumour_methylated","correct"
+"SEPT9","COAD","promoter","Epi proColon; ColoDefense","blood-based colorectal screening",109,12,"hypermethylated","cg20275528",0.4876,0.9883,0.2742,0.9764,TRUE
+"NDRG4","COAD","promoter","Cologuard","stool DNA colorectal screening",22,15,"hypermethylated","cg04190807",0.3979,0.9535,0.1259,0.7677,TRUE
+"BMP3","COAD","promoter","Cologuard","stool DNA colorectal screening",12,9,"hypermethylated","cg20631104",0.28,0.8833,0.1236,0.532,TRUE
+"SDC2","COAD","promoter","ColoDefense","colorectal screening",11,9,"hypermethylated","cg25664438",0.5211,0.9786,0.114,0.862,TRUE
+"VIM","COAD","promoter","ColoSure","stool DNA colorectal screening",18,4,"hypermethylated","cg23991622",0.4121,0.964,0.0553,0.7162,TRUE
+"SEPT9","READ","promoter","Epi proColon; ColoDefense","blood-based colorectal screening",109,11,"hypermethylated","cg20275528",0.4272,0.9636,0.3476,0.9592,TRUE
+"NDRG4","READ","promoter","Cologuard","stool DNA colorectal screening",22,7,"hypermethylated","cg04942472",0.3263,0.9023,0.1326,0.7347,TRUE
+"BMP3","READ","promoter","Cologuard","stool DNA colorectal screening",12,0,"unchanged","cg20276585",0.1547,0.6283,0.0188,0.2857,FALSE
+"SDC2","READ","promoter","ColoDefense","colorectal screening",11,8,"hypermethylated","cg14538332",0.3302,0.984,0.0938,0.7755,TRUE
+"VIM","READ","promoter","ColoSure","stool DNA colorectal screening",18,3,"hypermethylated","cg23991622",0.3827,0.914,0.0398,0.6531,TRUE
+"GSTP1","PRAD","promoter","ConfirmMDx","prostate biopsy test",5,3,"hypermethylated","cg26250609",0.3024,0.9365,0.509,0.9819,TRUE
+"APC","PRAD","promoter","ConfirmMDx","prostate biopsy test",29,15,"hypermethylated","cg22035501",0.3981,0.9218,0.0842,0.6747,TRUE
+"RASSF1","PRAD","promoter","ConfirmMDx","prostate biopsy test",46,5,"hypermethylated","cg21554552",0.2486,0.9127,0.4867,0.9759,TRUE
+"SHOX2","LUSC","all","Epi proLung","lung cancer (bronchial lavage / plasma)",35,14,"hypermethylated","cg04521004",0.3912,0.9918,0.2599,0.9785,TRUE
+"PTGER4","LUSC","all","Epi proLung","lung cancer (plasma)",22,2,"hypermethylated","cg05971966",0.3353,0.7439,0.1254,0.6425,TRUE
+"SHOX2","LUAD","all","Epi proLung","lung cancer (bronchial lavage / plasma)",35,7,"hypermethylated","cg18194945",0.2429,0.9678,0.3589,0.9825,TRUE
+"PTGER4","LUAD","all","Epi proLung","lung cancer (plasma)",22,2,"hypermethylated","cg05971966",0.4284,0.9563,0.1564,0.8952,TRUE
+"TWIST1","BLCA","promoter","AssureMDx","bladder cancer (urine)",31,5,"hypermethylated","cg14515453",0.2449,0.8843,0.3065,0.8083,TRUE
+"ONECUT2","BLCA","promoter","AssureMDx","bladder cancer (urine)",12,1,"hypermethylated","cg25547580",0.2556,0.7079,0.3067,0.5825,TRUE
+"OTX1","BLCA","promoter","AssureMDx","bladder cancer (urine)",41,0,"unchanged","cg04276301",0.1536,0.8175,0.5648,0.983,FALSE
+"SEPT9","LIHC","promoter","HCCBloodTest","hepatocellular carcinoma (plasma)",109,12,"hypermethylated","cg06848185",0.3556,0.8815,0.0385,0.6233,TRUE

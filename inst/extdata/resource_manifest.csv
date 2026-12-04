@@ -1,0 +1,4 @@
+"file","md5","size_mb","description"
+"blood_450k.rds","1a0359c96d4c5921591fb9dd6018cb5f",3.5,"Blood background: GSE35069 450K, whole blood and sorted leukocytes"
+"pancancer_450k.rds","3bde84d3ddeba711eab5180e0213cd9d",28.6,"Pan-cancer summary: mean tumour and normal beta of 450K probes in 33 TCGA cohorts"
+"probes_450k.rds","ecb1e77894ff287bd8b0eb9a755bc3c0",5.5,"450K probe annotation with hg38 positions"

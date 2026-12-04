@@ -1,0 +1,26 @@
+Package: GeneCpGFinderData
+Title: TCGA, Blood and Probe Reference Data for GeneCpGFinder
+Version: 0.99.0
+Authors@R:
+    person(given = "Md. Mahbubul", family = "Islam",
+           email = "mahbubulislam331@gmail.com",
+           role = c("aut", "cre"))
+Description: ExperimentHub resources used by the GeneCpGFinder package:
+    per-probe tumour-versus-normal methylation summaries of Illumina 450K
+    data for 33 cancer types from The Cancer Genome Atlas (TCGA), a
+    pan-cancer summary of mean tumour and normal methylation, a healthy-blood
+    methylation reference (whole blood and sorted leukocytes, GEO GSE35069)
+    and the 450K probe annotation with hg38 positions.
+License: MIT + file LICENSE
+Depends:
+    R (>= 4.4.0)
+Imports:
+    ExperimentHub,
+    utils
+Suggests:
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
+biocViews: ExperimentHub, ExperimentData, CancerData, MethylationArrayData,
+    Homo_sapiens_Data
+Encoding: UTF-8

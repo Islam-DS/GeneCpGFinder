@@ -1,0 +1,5 @@
+"discovery","replication","n_probes","pearson_delta","spearman_delta","n_top_markers","top_markers_hyper_in_replication","top_markers_auc_0.8_in_replication","median_auc_in_replication"
+"COAD","READ",396064,0.936,0.85,100,100,100,0.969
+"LUAD","LUSC",396065,0.818,0.793,100,95,98,0.96
+"KIRC","KIRP",396065,0.63,0.544,45,13,15,0.737
+"LUSC","HNSC",396065,0.762,0.715,100,89,88,0.964

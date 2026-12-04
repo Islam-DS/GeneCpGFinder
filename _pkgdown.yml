@@ -1,0 +1,58 @@
+url: https://islam-ds.github.io/GeneCpGFinder/
+template:
+  bootstrap: 5
+  bootswatch: flatly
+reference:
+  - title: "Cancer methylation evidence (TCGA)"
+    contents:
+      - tcga_cohorts
+      - download_tcga_evidence
+      - methylation_evidence
+      - promoter_methylation
+      - find_methylation_markers
+      - blood_methylation
+      - pan_cancer_methylation
+      - tissue_specificity
+      - methylation_expression
+      - plot_methylation_expression
+      - tcga_methylation_data
+  - title: "Your own methylation data"
+    contents:
+      - methylation_stats
+      - evaluate_markers
+      - select_marker_panel
+  - title: "Primer design and checking"
+    contents:
+      - marker_primers
+      - design_msp_primers
+      - design_qmsp_primers
+      - design_bsp_primers
+      - primer_tm
+      - bisulfite_convert
+      - bisulfite_pcr
+      - primer_specificity
+      - primer_snps
+      - design_multiplex
+      - primer_order_sheet
+      - marker_report
+  - title: "Genes, promoters and CpG content"
+    contents:
+      - gene_info
+      - genes_in_region
+      - gene_promoters
+      - promoter_sequences
+      - gene_cpg_profile
+      - cpg_stats
+      - find_cpg_islands
+      - classify_promoter
+      - gene_probes
+      - genes_hg38
+      - get_cancer_genes
+      - database_info
+  - title: "Interoperability and app"
+    contents:
+      - as_granges
+      - run_app
+  - title: "Package"
+    contents:
+      - GeneCpGFinder-package

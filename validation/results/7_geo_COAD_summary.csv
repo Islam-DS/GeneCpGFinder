@@ -1,0 +1,2 @@
+"cohort","geo_file","n_case","n_control","n_extra","n_markers","median_auc_markers","markers_auc_0.8","markers_auc_0.9","median_auc_random_promoter_probes","wilcox_p_markers_vs_random","median_auc_extra_vs_control"
+"COAD","GSE48684.txt.gz",64,41,42,50,0.951,50,50,0.516,9.96e-33,0.95

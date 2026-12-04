@@ -1,0 +1,4 @@
+"type","n_markers","designed","success_rate","local_specificity_rate","intended_product_found","genome_specificity_rate","median_seconds","median_product"
+"BSP",259,226,0.873,1,0.987,0.96,0.05,366.5
+"MSP",259,245,0.946,1,0.988,0.931,0.04,157
+"qMSP",259,230,0.888,0.996,0.987,0.93,0.06,129.5

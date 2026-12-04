@@ -1,0 +1,22 @@
+gene,cancer,region,assay,note
+SEPT9,COAD,promoter,Epi proColon; ColoDefense,blood-based colorectal screening
+NDRG4,COAD,promoter,Cologuard,stool DNA colorectal screening
+BMP3,COAD,promoter,Cologuard,stool DNA colorectal screening
+SDC2,COAD,promoter,ColoDefense,colorectal screening
+VIM,COAD,promoter,ColoSure,stool DNA colorectal screening
+SEPT9,READ,promoter,Epi proColon; ColoDefense,blood-based colorectal screening
+NDRG4,READ,promoter,Cologuard,stool DNA colorectal screening
+BMP3,READ,promoter,Cologuard,stool DNA colorectal screening
+SDC2,READ,promoter,ColoDefense,colorectal screening
+VIM,READ,promoter,ColoSure,stool DNA colorectal screening
+GSTP1,PRAD,promoter,ConfirmMDx,prostate biopsy test
+APC,PRAD,promoter,ConfirmMDx,prostate biopsy test
+RASSF1,PRAD,promoter,ConfirmMDx,prostate biopsy test
+SHOX2,LUSC,all,Epi proLung,lung cancer (bronchial lavage / plasma)
+PTGER4,LUSC,all,Epi proLung,lung cancer (plasma)
+SHOX2,LUAD,all,Epi proLung,lung cancer (bronchial lavage / plasma)
+PTGER4,LUAD,all,Epi proLung,lung cancer (plasma)
+TWIST1,BLCA,promoter,AssureMDx,bladder cancer (urine)
+ONECUT2,BLCA,promoter,AssureMDx,bladder cancer (urine)
+OTX1,BLCA,promoter,AssureMDx,bladder cancer (urine)
+SEPT9,LIHC,promoter,HCCBloodTest,hepatocellular carcinoma (plasma)

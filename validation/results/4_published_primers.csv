@@ -1,0 +1,4 @@
+"gene","set","expected_template","expected_size","source","n_products","template","strand","product_size","mismatches","reproduced"
+"GSTP1","M","methylated",91,"VERIFY: commonly used GSTP1 MSP set (e.g. Esteller et al. 1998 Cancer Res)",1,"methylated","plus","91","0",TRUE
+"GSTP1","U","unmethylated",97,"VERIFY: commonly used GSTP1 MSP set (e.g. Esteller et al. 1998 Cancer Res)",1,"unmethylated","plus","97","0",TRUE
+"CDKN2A","U","unmethylated",151,"Herman et al. 1996 PNAS doi:10.1073/pnas.93.18.9821 (p16 U)",1,"unmethylated","minus","151","0",TRUE

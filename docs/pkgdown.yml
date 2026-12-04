@@ -1,0 +1,9 @@
+pandoc: 3.6.3
+pkgdown: 2.2.0
+pkgdown_sha: ~
+articles:
+  GeneCpGFinder: GeneCpGFinder.html
+last_built: 2026-11-27T14:57Z
+urls:
+  reference: https://islam-ds.github.io/GeneCpGFinder/reference
+  article: https://islam-ds.github.io/GeneCpGFinder/articles

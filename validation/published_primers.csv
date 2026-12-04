@@ -1,0 +1,4 @@
+gene,set,forward,reverse,expected_template,expected_size,chromosome,region_start,region_end,source
+GSTP1,M,TTCGGGGTGTAGCGGTCGTC,GCCCCAATACTAAATCACGACG,methylated,91,chr11,67580000,67590000,VERIFY: commonly used GSTP1 MSP set (e.g. Esteller et al. 1998 Cancer Res)
+GSTP1,U,GATGTTTGGGGTGTAGTGGTTGTT,CCACCCCAATACTAAATCACAACA,unmethylated,97,chr11,67580000,67590000,VERIFY: commonly used GSTP1 MSP set (e.g. Esteller et al. 1998 Cancer Res)
+CDKN2A,U,TTATTAGAGGGTGGGGTGGATTGT,CAACCCCAAACCACAACCATAA,unmethylated,151,chr9,21960000,22000000,Herman et al. 1996 PNAS doi:10.1073/pnas.93.18.9821 (p16 U)

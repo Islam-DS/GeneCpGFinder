@@ -1,0 +1,19 @@
+Known markers called hypermethylated: 19 / 21 (90%)
+Housekeeping gene-cohort pairs NOT called hypermethylated: 191 / 196 (97%)
+Median genome-wide percentile of promoter markers: 3.1%
+Primer design success: MSP 95%, BSP 87%, qMSP 89%; genome-wide specific: MSP 93%, BSP 96%, qMSP 93%
+Published primer sets reproduced: 3 / 3
+Blood-test markers whose best probe is unmethylated in blood: 5 / 7
+Top-50 tissue markers unmethylated in blood (median over cohorts): 30%
+Benchmark markers with expression silencing (rho <= -0.3): 10 / 17
+Independent GEO validation, colorectal (GSE48684, 64 cancer / 41 normal): 50/50 TCGA top markers AUC >= 0.9, median AUC 0.951 vs 0.516 for random promoter probes; adenoma vs normal median AUC 0.95
+Independent GEO validation, prostate (GSE76938, 73 cancer / 63 benign): 50/50 markers AUC >= 0.8 (45 >= 0.9), median AUC 0.928 vs 0.556 for random promoter probes
+Cancer-type specificity: median 98% of top-50 tissue markers are methylated in >= 5 other cancer types; genome-wide, 4 of 13 cohorts have at least one marker with max_other <= 0.2
+Marker panels (up to 4 markers, TCGA 5-fold CV): median best cv AUC 0.995 vs 0.978 for the best single marker
+Panels selected in TCGA, tested in independent GEO cohorts: COAD single 0.966 -> panel 0.981; COAD (blood-filtered) single 0.997 -> panel 0.989; PRAD single 0.928 -> panel 0.934; PRAD (blood-filtered) single 0.928 -> panel 0.935
+Common SNP (MAF >= 1%) within 5 bases of a primer 3' end: 3 / 38 top-ranked MSP sets; after SNP-aware ranking: 1 / 38
+cfDNA mode (60-100 bp amplicons), blood-filtered markers: MSP designed for 92%, qMSP for 84%; median amplicon 87 bp
+MethPrimer comparison (25 marker regions, same target and product size): primers designed 21 vs 17; genome-wide specific 19/21 vs 15/17; 3' end of both primers on a CpG 21/21 vs 0/17; >= 2 CpGs in each primer 10/21 vs 3/17; median Tm difference within pair 0.3 vs 1.6 C (GeneCpGFinder vs MethPrimer)
+Healthy plasma cfDNA (GSE122126, 12 donor pools): TCGA top markers that pass the blood filter have median beta 0.049 vs 0.084 for those that fail (Wilcoxon p = 3.2e-17); 87% vs 61% are unmethylated (<= 0.1) in healthy plasma; Spearman rho between blood-cell and plasma methylation 0.48 (547 markers)
+HCC plasma (GSE129374, 22 HCC+cirrhosis vs 22 cirrhosis): TCGA-LIHC markers that pass the blood filter median AUC 0.626 (n = 79) vs 0.579 for those that fail (n = 119), p = 0.00012; random probes 0.471; blood-filtered 4-marker TCGA panel AUC 0.684
+Cancer patients' plasma vs healthy plasma (GSE122126, small groups): COAD (4 vs 12) markers passing the blood filter: median AUC 0.94, delta beta 0.444; COAD (4 vs 12) markers failing the blood filter: median AUC 0.95, delta beta 0.443; LUAD (3 vs 12) markers passing the blood filter: median AUC 0.39, delta beta -0.001; LUAD (3 vs 12) markers failing the blood filter: median AUC 0.53, delta beta 0.014; BRCA (3 vs 12) markers passing the blood filter: median AUC 1.00, delta beta 0.468; BRCA (3 vs 12) markers failing the blood filter: median AUC 1.00, delta beta 0.413

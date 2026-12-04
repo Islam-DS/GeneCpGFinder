@@ -1,0 +1,242 @@
+---
+title: "From gene to methylation assay with GeneCpGFinder"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{From gene to methylation assay with GeneCpGFinder}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+library(GeneCpGFinder)
+has <- function(p) requireNamespace(p, quietly = TRUE)
+has_ann <- has("IlluminaHumanMethylation450kanno.ilmn12.hg19")
+has_genome <- has("BSgenome.Hsapiens.UCSC.hg38")
+has_data <- has_ann && all(tcga_cohorts()$downloaded[tcga_cohorts()$cohort %in%
+                                                        c("COAD", "PRAD")])
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+GeneCpGFinder answers the questions a researcher asks on the way from a
+candidate gene to a DNA methylation assay:
+
+1. Where is the gene and how CpG-rich is its promoter?
+2. Is the promoter methylated in a cancer, compared with normal tissue?
+3. Which genes are the best methylation markers for a cancer?
+4. Would the marker also work in blood (liquid biopsy), and is it specific
+   to this cancer type?
+5. Does methylation silence the gene?
+6. Do the markers hold in my own samples, and which few markers make the
+   best panel?
+7. Which primers measure it (MSP, qMSP/MethyLight, bisulfite sequencing),
+   also for short plasma DNA fragments?
+8. Are the primers free of common SNPs and specific in the
+   bisulfite-converted genome?
+
+Chunks that need the optional Bioconductor packages or the TCGA data files
+are shown but not run when those are missing.
+
+## 1. Genes and promoter CpG content
+
+The gene table (Ensembl 113, GRCh38) ships with the package, so lookups
+work offline.
+
+```{r}
+gene_info(c("GSTP1", "mlh1", "ENSG00000141510"))
+gene_promoters("GSTP1", upstream = 1000, downstream = 200)
+```
+
+CpG statistics work on any sequence:
+
+```{r}
+cpg_stats(c(island = "CGCGGCGCATCGCGCGTTCGCGA", poor = "ATTATAAGCTTAATTATAAGCTT"))
+```
+
+With `BSgenome.Hsapiens.UCSC.hg38` installed, promoter sequences are read
+from the genome and classified (Weber et al. 2007):
+
+```{r, eval = has_genome}
+gene_cpg_profile(c("GSTP1", "MLH1", "INS"))
+```
+
+## 2. Methylation in cancer (TCGA)
+
+Tumour-versus-normal statistics for every 450K probe in 33 TCGA cohorts are
+downloaded once per cohort (about 6 MB each) and cached.
+
+```{r}
+head(tcga_cohorts())
+```
+
+```{r, eval = has_data}
+promoter_methylation(c("GSTP1", "APC", "RARB", "GAPDH"), cancer = "PRAD")[
+  , c("gene", "call", "n_hyper", "best_probe", "best_auc", "best_delta_beta")]
+```
+
+`methylation_evidence()` returns the per-probe statistics behind each call.
+Some markers sit in the gene body rather than the promoter (e.g. SHOX2 in
+lung cancer); use `region = NULL` to include every probe of the gene.
+
+## 3. Genome-wide marker discovery
+
+```{r, eval = has_data}
+mk <- find_methylation_markers("COAD", n = 10)
+mk[, c("gene", "probe_id", "mean_tumour", "mean_normal", "normal_p90", "auc")]
+```
+
+## 4. Markers for blood tests
+
+Plasma cell-free DNA comes mostly from blood cells, so a blood-test marker
+must be unmethylated in all blood cell types. `max_blood` applies that
+filter using a reference of whole blood and sorted leukocytes (GSE35069).
+
+```{r, eval = has_data}
+find_methylation_markers("COAD", max_blood = 0.1, n = 10)[
+  , c("gene", "probe_id", "auc", "blood_max_cell", "blood_max_cell_type")]
+blood_methylation("SEPT9")[1:5, c("probe_id", "gene_region", "blood_max_cell", "blood_ok")]
+```
+
+Many promoter markers are methylated in several cancer types. For a test
+that should also tell where a tumour comes from, `max_other` keeps markers
+that stay unmethylated in the other 32 cancer types and in every normal
+tissue, and `tissue_specificity()` reports the most methylated other cancer
+for any probe:
+
+```{r, eval = has_data}
+spec <- find_methylation_markers("PRAD", max_other = 0.2, n = 5)
+spec[, c("gene", "auc", "mean_tumour", "max_other_tumour", "max_other_cancer", "margin")]
+```
+
+## 5. Does methylation silence the gene?
+
+`methylation_expression()` queries TCGA methylation and RNA-seq for the
+requested genes from the UCSC Xena hub (a few kilobytes; needs internet).
+
+```{r, eval = FALSE}
+me <- methylation_expression(c("GSTP1", "RARB"), "PRAD")
+me$genes[, c("gene", "log2fc", "best_rho", "silencing")]
+plot_methylation_expression(me, "GSTP1")
+```
+
+## 6. Your own data and marker panels
+
+`methylation_stats()` computes the same statistics for any 450K or EPIC
+data set (a matrix of beta values or a `SummarizedExperiment`), so markers
+can be searched in your own samples, and `evaluate_markers()` checks markers
+found elsewhere (e.g. in TCGA) in an independent cohort:
+
+```{r}
+set.seed(1)
+ids <- sprintf("cg%08d", 1:500)
+beta <- matrix(runif(500 * 30, 0, 0.2), 500, dimnames = list(ids, NULL))
+beta[1:10, 16:30] <- runif(150, 0.4, 0.9)          # 10 markers in cases
+group <- rep(c("normal", "tumour"), each = 15)
+st <- methylation_stats(beta, group)
+head(st[order(-st$auc), c("probe_id", "mean_tumour", "mean_normal", "auc")], 3)
+ev <- evaluate_markers(ids[1:10], beta, group)
+attr(ev, "summary")
+```
+
+`select_marker_panel()` combines complementary markers by greedy forward
+selection and reports a cross-validated AUC for each panel size; with a TCGA
+code it fetches the per-patient data from UCSC Xena:
+
+```{r}
+select_marker_panel(beta, group, candidates = ids[1:20], size = 3)
+```
+
+```{r, eval = FALSE}
+select_marker_panel("COAD", size = 4, max_blood = 0.1)
+```
+
+## 7. Primers
+
+From a gene and a cancer type straight to primers around the best probe
+(located in hg38 by sequence, so no liftover is needed):
+
+```{r, eval = has_data && has_genome}
+msp <- marker_primers("GSTP1", cancer = "PRAD", type = "MSP", n = 2)
+msp[, c("strand", "amplicon_start", "product_size", "m_forward", "m_reverse",
+        "u_forward", "u_reverse")]
+```
+
+`type = "qMSP"` adds a TaqMan probe (MethyLight) and `type = "BSP"` designs
+methylation-independent primers for bisulfite sequencing. The design
+functions also work on any sequence you paste:
+
+```{r}
+set.seed(3)
+flank <- function(n) paste(sample(c("A", "C", "G", "T"), n, TRUE), collapse = "")
+island <- paste(sample(c("CG", "A", "C", "G", "T", "CCG", "TCG"), 150, TRUE), collapse = "")
+my_seq <- paste0(flank(100), island, flank(100))
+design_msp_primers(my_seq, n = 1)
+```
+
+For plasma cell-free DNA, `cfdna = TRUE` designs short amplicons (60-100 bp
+for MSP and qMSP), and `check_snps = TRUE` looks up common dbSNP variants
+under the primers and ranks sets without a SNP near a 3' end first:
+
+```{r, eval = FALSE}
+marker_primers("SEPT9", cancer = "COAD", type = "qMSP", cfdna = TRUE,
+               check_snps = TRUE)
+```
+
+A panel becomes one multiplex reaction with `design_multiplex()`, which
+chooses one assay per marker so that no two assays form primer-dimers, all
+primers have similar Tm and each qMSP probe gets its own dye;
+`primer_order_sheet()` turns any design into an order list, and
+`marker_report()` puts the whole story of one marker on one HTML page:
+
+```{r, eval = FALSE}
+panel <- select_marker_panel("COAD", size = 3, max_blood = 0.1)
+mx <- design_multiplex(panel, type = "qMSP", cfdna = TRUE)
+attr(mx, "summary")
+primer_order_sheet(mx, format = "IDT")
+marker_report("GSTP1", "PRAD")
+```
+
+```{r}
+primer_order_sheet(design_qmsp_primers(my_seq, n = 1))
+```
+
+Every design reports `dimer_dg` and `hairpin_dg`, the free energy of the
+most stable 3'-end primer-dimer and hairpin (nearest-neighbour model).
+
+Without `BSgenome.Hsapiens.UCSC.hg38`, sequences are read from the UCSC
+Genome Browser API (`genome = "online"`), so primer design also works on a
+light installation.
+
+## 8. Checking primers
+
+`bisulfite_pcr()` checks a primer pair against the four bisulfite templates
+of a region; `primer_specificity()` searches the whole converted genome
+(1-2 minutes, for any number of pairs at once).
+
+```{r, eval = has("Biostrings")}
+d <- design_msp_primers(my_seq, n = 1)
+bisulfite_pcr(d$m_forward, d$m_reverse, my_seq)
+```
+
+```{r, eval = FALSE}
+primer_specificity(msp$m_forward, msp$m_reverse)
+```
+
+Results convert to Bioconductor ranges for use with other packages:
+
+```{r, eval = has("GenomicRanges")}
+as_granges(gene_promoters(c("GSTP1", "MLH1"), upstream = 1000, downstream = 200))
+```
+
+## Web app
+
+Everything above is also available point-and-click:
+
+```{r, eval = FALSE}
+run_app()
+```
+
+## Session information
+
+```{r}
+sessionInfo()
+```

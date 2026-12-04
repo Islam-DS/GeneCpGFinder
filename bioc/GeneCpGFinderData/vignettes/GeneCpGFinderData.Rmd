@@ -1,0 +1,37 @@
+---
+title: "GeneCpGFinderData: reference data for GeneCpGFinder"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{GeneCpGFinderData}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+This package holds, on Bioconductor's ExperimentHub, the reference data used
+by GeneCpGFinder:
+
+* 33 files of per-probe tumour-versus-normal methylation statistics, one per
+  TCGA cancer type (Illumina 450K);
+* a pan-cancer summary of mean tumour and normal methylation;
+* a healthy-blood methylation reference (GEO GSE35069) for liquid-biopsy
+  markers;
+* the 450K probe annotation with hg38 positions.
+
+GeneCpGFinder uses them with
+
+```{r, eval = FALSE}
+options(GeneCpGFinder.data_source = "hub")
+```
+
+They can also be loaded directly:
+
+```{r, eval = FALSE}
+library(ExperimentHub)
+eh <- ExperimentHub()
+q <- query(eh, "GeneCpGFinderData")
+q
+coad <- q[["TCGA-COAD_450k.rds"]]
+head(coad)
+```
+
+The scripts that build the files are listed in `inst/scripts/make-data.R`.

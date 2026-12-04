@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use GeneCpGFinder, please cite it as below."
+title: "GeneCpGFinder: from candidate gene to validated DNA methylation assay"
+type: software
+authors:
+  - family-names: Islam
+    given-names: "Md. Mahbubul"
+version: 2.3.0
+date-released: 2026-11-27
+license: MIT
+repository-code: "https://github.com/Islam-DS/GeneCpGFinder"
+keywords:
+  - DNA methylation
+  - cancer biomarkers
+  - methylation-specific PCR
+  - liquid biopsy
+  - TCGA
+  - R

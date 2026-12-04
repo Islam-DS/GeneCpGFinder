@@ -1,0 +1,5 @@
+Cancer-type specificity: median 98% of top-50 tissue markers are methylated in >= 5 other cancer types; genome-wide, 4 of 13 cohorts have at least one marker with max_other <= 0.2
+Marker panels (up to 4 markers, TCGA 5-fold CV): median best cv AUC 0.995 vs 0.978 for the best single marker
+Panels selected in TCGA, tested in independent GEO cohorts: COAD single 0.966 -> panel 0.981; COAD (blood-filtered) single 0.997 -> panel 0.989; PRAD single 0.928 -> panel 0.934; PRAD (blood-filtered) single 0.928 -> panel 0.935
+Common SNP (MAF >= 1%) within 5 bases of a primer 3' end: 3 / 38 top-ranked MSP sets; after SNP-aware ranking: 1 / 38
+cfDNA mode (60-100 bp amplicons), blood-filtered markers: MSP designed for 92%, qMSP for 84%; median amplicon 87 bp

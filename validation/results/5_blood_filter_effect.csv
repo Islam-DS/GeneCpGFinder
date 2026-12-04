@@ -1,0 +1,15 @@
+"cancer","n_top_tissue_markers","n_unmethylated_in_blood","fraction_blood_ok"
+"BLCA",50,24,0.48
+"BRCA",50,3,0.06
+"COAD",50,20,0.4
+"ESCA",19,6,0.316
+"HNSC",50,9,0.18
+"KIRC",45,3,0.067
+"KIRP",33,13,0.394
+"LIHC",50,20,0.4
+"LUAD",50,3,0.06
+"LUSC",50,6,0.12
+"PAAD",50,15,0.3
+"PRAD",50,24,0.48
+"THCA",0,0,NA
+"UCEC",50,12,0.24

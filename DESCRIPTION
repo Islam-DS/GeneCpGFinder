@@ -1,15 +1,67 @@
 Package: GeneCpGFinder
-Title: Fast Genomic Information Search for Human Genes
-Version: 1.0.0
-Authors@R: person("Md. Mahbubul Islam", "Bioinformatics Research Assistant", 
-                  email = "mahbubulislam331@gmail.com", 
-                  role = c("aut", "cre"))
-Description: A lightweight R package for instant gene information search 
-    using local database of 78,656 human genes. Provides ultra-fast access
-    to genomic coordinates without internet connection.
-License: MIT
-URL: https://github.com/Islam-DS/GeneCpGFinder
+Title: Gene Promoter CpG Analysis, Cancer Methylation Evidence and Methylation PCR Primer Design
+Version: 2.3.0
+Authors@R:
+    person(given = "Md. Mahbubul", family = "Islam",
+           email = "mahbubulislam331@gmail.com",
+           role = c("aut", "cre"))
+Description: Takes a researcher from a candidate gene or a cancer type to a
+    validated DNA methylation assay. Reports tumour-versus-normal methylation
+    of Illumina 450K probes in 33 cancer types from The Cancer Genome Atlas
+    (TCGA), searches the genome for candidate methylation biomarkers (with
+    filters for healthy-blood background, for liquid biopsy, and for
+    cancer-type specificity across all TCGA cohorts), tests whether
+    methylation silences the gene, selects cross-validated marker panels and
+    applies the same analyses to the user's own 450K or EPIC data. Designs
+    primers for methylation-specific PCR (Herman et al. 1996)
+    <doi:10.1073/pnas.93.18.9821>, quantitative MSP (MethyLight) and
+    bisulfite sequencing, with nearest-neighbour melting temperatures and
+    primer-dimer energies (SantaLucia 1998) <doi:10.1073/pnas.95.4.1460>, a
+    short-amplicon mode for plasma cell-free DNA, a check for common SNPs and
+    an in-silico PCR on the whole bisulfite-converted genome. Also provides
+    offline gene lookup (Ensembl GRCh38), promoter CpG statistics, CpG
+    islands following Gardiner-Garden and Frommer (1987)
+    <doi:10.1016/0022-2836(87)90689-9>, promoter classes of Weber et al.
+    (2007) <doi:10.1038/ng1990>, and a web app.
+License: MIT + file LICENSE
+URL: https://github.com/Islam-DS/GeneCpGFinder,
+    https://islam-ds.github.io/GeneCpGFinder/
 BugReports: https://github.com/Islam-DS/GeneCpGFinder/issues
-Depends: R (>= 4.0.0)
+Depends:
+    R (>= 4.4.0)
+Imports:
+    methods,
+    stats,
+    tools,
+    utils
+Suggests:
+    AnnotationHub,
+    Biostrings,
+    BSgenome,
+    BSgenome.Hsapiens.UCSC.hg38,
+    bslib,
+    curl,
+    data.table,
+    DT,
+    ExperimentHub,
+    GenomeInfoDb,
+    GenomicRanges,
+    IlluminaHumanMethylation450kanno.ilmn12.hg19,
+    IlluminaHumanMethylationEPICanno.ilm10b4.hg19,
+    IRanges,
+    jsonlite,
+    knitr,
+    matrixStats,
+    rmarkdown,
+    S4Vectors,
+    shiny,
+    SummarizedExperiment,
+    testthat (>= 3.0.0),
+    withr
+VignetteBuilder: knitr
+biocViews: DNAMethylation, MethylationArray, Epigenetics, Software, GUI,
+    ShinyApps, Sequencing, Genetics, BiomedicalInformatics
+Config/testthat/edition: 3
 Encoding: UTF-8
-RoxygenNote: 7.3.3
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.0.0

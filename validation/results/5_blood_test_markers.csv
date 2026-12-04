@@ -1,0 +1,8 @@
+"gene","cancer","region","assay","best_probe","best_auc","best_probe_blood_max_cell","best_probe_blood_ok","n_hyper_probes","n_hyper_probes_blood_ok"
+"SEPT9","COAD","promoter","Epi proColon (plasma)","cg20275528",0.9883,0.0124,TRUE,12,11
+"SEPT9","READ","promoter","Epi proColon (plasma)","cg20275528",0.9636,0.0124,TRUE,11,9
+"SHOX2","LUSC","all","Epi proLung (plasma)","cg04521004",0.9918,0.2809,FALSE,14,1
+"PTGER4","LUSC","all","Epi proLung (plasma)","cg05971966",0.7439,0.0386,TRUE,2,2
+"SHOX2","LUAD","all","Epi proLung (plasma)","cg18194945",0.9678,0.4178,FALSE,7,1
+"PTGER4","LUAD","all","Epi proLung (plasma)","cg05971966",0.9563,0.0386,TRUE,2,2
+"SEPT9","LIHC","promoter","HCCBloodTest (plasma)","cg06848185",0.8815,0.0452,TRUE,12,11
